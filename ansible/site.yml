@@ -1,0 +1,21 @@
+- hosts: localhost
+  connection: local
+  become: true
+  vars:
+    app_dir: /opt/clinic-stock-tracker
+  tasks:
+    - name: Install system packages
+      apt:
+        name: [git, python3, python3-venv, sqlite3, curl]
+        state: present
+        update_cache: true
+    - name: Create app directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: "0755"
+    - name: Install health check script
+      copy:
+        src: "{{ playbook_dir }}/../scripts/health-check.sh"
+        dest: /usr/local/bin/clinic-health-check
+        mode: "0755"
