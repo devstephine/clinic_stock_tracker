@@ -4,3 +4,7 @@ backups/
 *.log
 __pycache__/
 .pytest_cache/
+.terraform/
+mirror/
+*.tfstate
+*.tfstate.backup
